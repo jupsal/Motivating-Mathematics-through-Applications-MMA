@@ -35,13 +35,35 @@ The goal of this work in particular is to allow researchers to track the evoluti
 
 - In both of these cases, quick and reliable communication through the sharing and interpretation of the signal will result in the organism (our immune system or a plant) being better able to adapt to its environment and remain as healthy as possible.
 
-### The Model 
+### The Model
+
 The model relies on the following 4 key ideas:
 
 - Individuals are either **informed** or **uninformed** about the state of their environment.
 - Individuals can become uninformed when their environment changes.
 - Individuals can **explore** the environment to gain information/become informed.
 - Individuals can share information by **signalling**.
+
+
+Now let's consider the dynamics at the populaton level. We will use "cohorts" to model the number of individuals
+
+**Uninformed**: anytime the environment updates all individuals not exploring/sensing will return to this state. 
+
+**Informed**: After sensing or signalling, an individual is then informed.
+
+**Exploring/Sensing**: the individual is learning something about the current state of the environment.
+
+**Signalling**: The individual is sharing knowledge about their environment with others. (These individuals can be Informed or Uniformed in the original paper.)
+
+These groups will be abbreviated U,I,E,S based off their titles above.
+
+$$ \frac{dU}{dt} = -\alpha U + \tau S + \lambda I - \nu US $$ Uniformed individuals may decide to go exploring, some signallers may decide to stop signalling, and Informed individuals may become uninformed as the environment changes.
+
+$$ \frac {dI}{dt}= -(\alpha + \lambda )I + \beta(1-q)E + \nu US $$ Informed individuals may decide to go exploring and some may become uninformed as the environment changes. We gain informed individuals from those who have explored and decided not to signal(1-q). Some uninformed individuals may become informed by listening to signallers.
+
+$$ \frac {dE}{dt} = -\beta E + \alpha (I+U) $$ Explorers may become either informed “workers” or informed signallers after exploring. Either type of “worker” (U or I) could decide to explore.
+
+$$ \frac {dS}{dt} = -(\tau + \lambda )S + \beta qE $$ Signallers come from explorers and eventually decide to stop signalling and return to ”work”. We assume that when they become uninformed a signaller will become an uninformed worker.
 
 ## Math connections
 
