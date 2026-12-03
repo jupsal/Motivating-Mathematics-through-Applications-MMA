@@ -262,6 +262,16 @@ window.Quarto = {
 <li>Individuals can <strong>explore</strong> the environment to gain information/become informed.</li>
 <li>Individuals can share information by <strong>signalling</strong>.</li>
 </ul>
+<p>Now let’s consider the dynamics at the populaton level. We will use “cohorts” to model the number of individuals</p>
+<p><strong>Uninformed</strong>: anytime the environment updates all individuals not exploring/sensing will return to this state.</p>
+<p><strong>Informed</strong>: After sensing or signalling, an individual is then informed.</p>
+<p><strong>Exploring/Sensing</strong>: the individual is learning something about the current state of the environment.</p>
+<p><strong>Signalling</strong>: The individual is sharing knowledge about their environment with others. (These individuals can be Informed or Uniformed in the original paper.)</p>
+<p>These groups will be abbreviated U,I,E,S based off their titles above.</p>
+<p><span class="math display">\[ \frac{dU}{dt} = -\alpha U + \tau S + \lambda I - \nu US \]</span> Uniformed individuals may decide to go exploring, some signallers may decide to stop signalling, and Informed individuals may become uninformed as the environment changes.</p>
+<p><span class="math display">\[ \frac {dI}{dt}= -(\alpha + \lambda )I + \beta(1-q)E + \nu US \]</span> Informed individuals may decide to go exploring and some may become uninformed as the environment changes. We gain informed individuals from those who have explored and decided not to signal(1-q). Some uninformed individuals may become informed by listening to signallers.</p>
+<p><span class="math display">\[ \frac {dE}{dt} = -\beta E + \alpha (I+U) \]</span> Explorers may become either informed “workers” or informed signallers after exploring. Either type of “worker” (U or I) could decide to explore.</p>
+<p><span class="math display">\[ \frac {dS}{dt} = -(\tau + \lambda )S + \beta qE \]</span> Signallers come from explorers and eventually decide to stop signalling and return to ”work”. We assume that when they become uninformed a signaller will become an uninformed worker.</p>
 </section>
 </section>
 <section id="math-connections" class="level2">
